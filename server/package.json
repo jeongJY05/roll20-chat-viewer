@@ -1,0 +1,16 @@
+{
+  "name": "roll20-chat-server",
+  "version": "1.0.0",
+  "description": "Roll20 chat relay server",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "start:log": "mkdir -p logs && node index.js 2>&1 | tee logs/server-$(date +%Y%m%d-%H%M%S).log",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "socket.io": "^4.7.5",
+    "ws": "^8.19.0"
+  }
+}

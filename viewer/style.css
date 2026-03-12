@@ -1,0 +1,537 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #f7f7f7;
+  color: #333;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* 헤더 - Roll20 분홍 */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: #c43b4c;
+  border-bottom: 1px solid #a8313f;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.header h1 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.status-inline {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
+  margin-left: 2px;
+}
+
+.status-inline .status-dot {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 3px;
+}
+
+.status-inline .status-text {
+  vertical-align: middle;
+}
+
+.dice-btn {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 18px;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  line-height: 1;
+}
+
+.dice-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot.connected {
+  background: #4ade80;
+  box-shadow: 0 0 4px #4ade8088;
+}
+
+.status-dot.disconnected {
+  background: #fca5a5;
+  box-shadow: 0 0 4px #fca5a588;
+}
+
+.status-dot.partial {
+  background: #facc15;
+  box-shadow: 0 0 4px #facc1588;
+}
+
+/* 사이드바 오버레이 */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 99;
+}
+
+.sidebar-overlay.hidden {
+  display: none;
+}
+
+/* 사이드바 */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 260px;
+  background: #fff;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(0);
+  transition: transform 0.2s ease;
+}
+
+.sidebar.hidden {
+  transform: translateX(100%);
+  pointer-events: none;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: #c43b4c;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.sidebar-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.sidebar-close:hover {
+  color: #fff;
+}
+
+.sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* 섹션 */
+.sidebar-section-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #f0f0f0;
+  border-bottom: 1px solid #ddd;
+  font-size: 12px;
+  font-weight: 700;
+  color: #555;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sidebar-section-header:active {
+  background: #e5e5e5;
+}
+
+.sidebar-section-arrow {
+  font-size: 10px;
+  transition: transform 0.15s;
+}
+
+.sidebar-section-arrow.open {
+  transform: rotate(90deg);
+}
+
+.sidebar-section-items {
+  display: none;
+}
+
+.sidebar-section-items.open {
+  display: block;
+}
+
+.sidebar-item {
+  display: block;
+  width: 100%;
+  padding: 10px 14px 10px 24px;
+  border: none;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fff;
+  color: #333;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-item:active {
+  background: #fce4e8;
+}
+
+/* 사이드바 하단 커스텀 입력 */
+.sidebar-footer {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  border-top: 1px solid #ddd;
+  background: #f9f9f9;
+  flex-shrink: 0;
+}
+
+.sidebar-footer input {
+  flex: 1;
+  padding: 7px 8px;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  font-size: 12px;
+  outline: none;
+}
+
+.sidebar-footer input:focus {
+  border-color: #c43b4c;
+}
+
+.sidebar-footer button {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 3px;
+  background: #c43b4c;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sidebar-footer button:hover {
+  background: #a8313f;
+}
+
+/* 채팅 영역 */
+.chat-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #fff;
+}
+
+.chat-welcome {
+  color: #999;
+  text-align: center;
+  margin-top: 40%;
+  font-size: 14px;
+}
+
+/* 메시지 */
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 6px;
+  line-height: 1.5;
+  font-size: 13px;
+  border-bottom: 1px solid #eee;
+}
+
+.message .avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.message .avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ddd;
+  color: #777;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.message .message-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.message .sender {
+  font-weight: bold;
+  margin-right: 4px;
+  color: #333;
+}
+
+.message .content {
+  color: #444;
+}
+
+.message .content img,
+.message .message-body img:not(.avatar) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.message .content.continuation {
+  padding-left: 0;
+}
+
+.message.system {
+  color: #999;
+  font-style: italic;
+  font-size: 12px;
+  padding-left: 38px;
+  border-bottom: none;
+}
+
+/* /desc 메시지 - Roll20 스타일 */
+.message.desc {
+  display: block;
+  text-align: center;
+  font-style: italic;
+  font-weight: bold;
+  color: #555353;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #eee;
+  border-radius: 0;
+  padding: 8px 12px;
+  margin: 0;
+}
+
+.message.desc .content {
+  color: #555353;
+}
+
+/* 롤 템플릿 */
+.message .roll-template {
+  margin-top: 4px;
+}
+
+.message .roll-template table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 320px;
+  font-size: 12px;
+}
+
+.message .roll-template caption {
+  background: #333;
+  color: #fff;
+  font-weight: 600;
+  padding: 5px 10px;
+  text-align: center;
+}
+
+.message .roll-template td {
+  padding: 3px 8px;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+
+.message .roll-template .sheet-template_label {
+  color: #555;
+  font-weight: bold;
+  white-space: nowrap;
+  background: #f0f0f0;
+}
+
+.message .roll-template .sheet-template_value {
+  color: #333;
+  text-align: center;
+}
+
+.message .roll-template .inlinerollresult,
+.message .inlinerollresult {
+  background: #FEF68A;
+  padding: 1px 4px;
+  border: 1px solid #999;
+  border-radius: 3px;
+  font-weight: bold;
+}
+
+.message .roll-template font {
+  vertical-align: inherit;
+}
+
+/* /r 주사위 결과 - Roll20 스타일 */
+.message .roll-result {
+  margin-top: 4px;
+}
+
+.message .roll-result .rollresult {
+  background: #e8f0f8;
+  border: 1px solid #b8cce0;
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-size: 12px;
+  max-width: 320px;
+}
+
+.message .roll-result .formula {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 2px 6px;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.message .roll-result .formattedformula {
+  margin: 4px 0;
+}
+
+.message .roll-result .dicegrouping .diceroll {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 1px 4px;
+  margin: 1px;
+}
+
+.message .roll-result .dicetotal,
+.message .roll-result .rolled {
+  display: inline-block;
+  background: #FEF68A;
+  border: 1px solid #d4c84a;
+  border-radius: 4px;
+  padding: 3px 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  margin-top: 6px;
+}
+
+/* 발신자 색상 - Roll20 스타일 */
+.sender-color-0 { color: #1c6ea4; }
+.sender-color-1 { color: #8e44ad; }
+.sender-color-2 { color: #27864e; }
+.sender-color-3 { color: #b8860b; }
+.sender-color-4 { color: #c0392b; }
+.sender-color-5 { color: #d35400; }
+.sender-color-6 { color: #16a085; }
+.sender-color-7 { color: #7f8c8d; }
+
+/* 입력 영역 */
+.input-area {
+  display: flex;
+  padding: 8px 12px;
+  gap: 6px;
+  background: #ebebeb;
+  border-top: 1px solid #ccc;
+}
+
+.input-area textarea {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  background: #fff;
+  color: #333;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+  min-height: 34px;
+  max-height: 100px;
+  line-height: 1.4;
+}
+
+.input-area textarea:focus {
+  border-color: #c43b4c;
+}
+
+.input-area textarea::placeholder {
+  color: #999;
+}
+
+.input-area button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 3px;
+  background: #c43b4c;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.input-area button:hover {
+  background: #a8313f;
+}
+
+.input-area button:active {
+  background: #8c2833;
+}
+
+/* 스크롤바 */
+.chat-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.chat-container::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}

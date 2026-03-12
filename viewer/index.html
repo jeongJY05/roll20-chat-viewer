@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roll20 Chat Viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <h1>Roll20 Chat <span class="status-inline">(<span class="status-dot disconnected"></span><span class="status-text">연결 중...</span>)</span></h1>
+      </div>
+      <button class="dice-btn" id="diceBtn" title="주사위 굴리기">🎲</button>
+    </header>
+
+    <div class="sidebar-overlay hidden" id="sidebarOverlay"></div>
+    <div class="sidebar hidden" id="sidebar">
+      <div class="sidebar-header">
+        <span>주사위</span>
+        <button class="sidebar-close" id="sidebarClose">✕</button>
+      </div>
+      <div class="sidebar-content" id="sidebarContent"></div>
+      <div class="sidebar-footer">
+        <input type="text" id="diceInput" placeholder="/roll 1d20+5" autocomplete="off">
+        <button id="diceRollBtn">굴리기</button>
+      </div>
+    </div>
+
+    <main class="chat-container" id="chatContainer">
+      <div class="chat-welcome">
+        Roll20 채팅이 여기에 표시됩니다.
+      </div>
+    </main>
+
+    <footer class="input-area">
+      <textarea
+        id="messageInput"
+        placeholder="메시지를 입력하세요..."
+        rows="1"
+      ></textarea>
+      <button id="sendBtn">전송</button>
+    </footer>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
